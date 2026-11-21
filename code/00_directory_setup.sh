@@ -11,5 +11,8 @@ mkdir AHDS_assessment_code_2873980/results
 cd AHDS_assessment_code_2873980/code
 git init
 
+## Commit directory set script to git repository
 git status
-git add . git commit - m "Ce
+git add 00_directory_setup.sh
+git commit -m "Created project directories"
+
