@@ -1,0 +1,15 @@
+name: env_2873980
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - r-base=4.5.1
+  - r-ggplot2=3.4.4
+  - r-boot=1.3_28.1
+  - r-car=3.1_2
+  - r-dplyr=1.2.1
+  - r-tidyverse=2.0.0
+  - r-wordcloud=2.5
+  - r-tidytext=0.4.1
+
+prefix: /opt/miniconda3/envs/env_2873980
