@@ -11,5 +11,6 @@ dependencies:
   - r-tidyverse=2.0.0
   - r-wordcloud=2.5
   - r-tidytext=0.4.1
+  - snakemake=7.26
 
 prefix: /opt/miniconda3/envs/env_2873980
