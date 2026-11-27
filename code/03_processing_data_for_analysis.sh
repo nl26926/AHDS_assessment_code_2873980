@@ -1,4 +1,5 @@
 DATADIR="raw"
+OUTPUTDIR="clean"
 
 # Directory containing individual PubMed XML files
 ARTICLEDIR="${DATADIR}/articles"
@@ -34,11 +35,11 @@ do
         -block PubmedData/ArticleIdList/ArticleId \
             -if ArticleId@IdType -equals doi \
             -element ArticleId \
-        >> "${DATADIR}/pubmed_articles.tsv"
+        >> "${OUTPUTDIR}/pubmed_articles.tsv"
 
 done
 
 echo "Extraction complete"
 
 ## List the number of articles in the .tsv file
-wc -l "${DATADIR}/pubmed_articles.tsv"
+wc -l "${OUTPUTDIR}/pubmed_articles.tsv"
