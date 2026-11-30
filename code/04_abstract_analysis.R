@@ -14,7 +14,7 @@ tokens <-dta %>%
   filter(! word %in% c('effect','effects','side',
                        'experienced', 'and', 'in', 'the', 'study', 'studies', 
                        'is', 'but', 'evidence', 'also', 'no',  'mrsa', 'aureus',
-                       'ml', 'grams', 'staphylococcus', 'resistance', 
+                       'ml', 'grams', 'staphylococcus', 'resistant', 
                        'methicillin')) %>% filter(str_detect(word, "[a-z]"))
 
 # find most common words side effects
