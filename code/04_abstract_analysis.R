@@ -26,4 +26,4 @@ results <- tibble('rank' = c(1:50),
                   'word' = words$word,
                   'word_frequency' = words$n) 
 
-write_csv(results, '~/AHDS_assessment_code_2873980/clean//word_rankings.csv')
+write_csv(results, '~/AHDS_assessment_code_2873980/clean/word_rankings.csv')
