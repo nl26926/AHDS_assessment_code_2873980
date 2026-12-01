@@ -6,6 +6,8 @@ mkdir AHDS_assessment_code_2873980/raw
 mkdir AHDS_assessment_code_2873980/clean
 mkdir AHDS_assessment_code_2873980/code
 mkdir AHDS_assessment_code_2873980/results
+mkdir AHDS_assessment_code_2873980/profiles
+mkdir AHDS_assessment_code_2873980/profiles/bluepebble
 
 ## Set up new git repository and initialise git 
 cd AHDS_assessment_code_2873980/code
