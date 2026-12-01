@@ -8,27 +8,19 @@ rule all:
         "results/most_common_words_abstracts.pdf",
         "results/word_frequency_barchart.pdf"
 
-rule pubmed_search:
-    "Extracting MRSA articles from Pubmed"
+rule pubmed_downloading:
+    "Extracting and downloading MRSA articles from Pubmed"
     output:
         search_results="raw/search_results.xml",
         all_pmids="raw/pmids.txt",
+        directory("raw/articles")
     shell:   
-        "bash code/02_downloading_xml_files.sh"
-
-rule downloading_articles:
-    "Downloading extracted articles"
-    input:
-        "raw/pmids.txt"
-    output:
-        "raw/articles/"
-    shell:
         "bash code/02_downloading_xml_files.sh"
 
 rule processing_articles:
     "Creating a .tsv file of extracted articles"
      input:
-        "raw/articles/"
+        "raw/articles"
     output:
         "clean/pubmed_articles.tsv"
     shell:
@@ -41,7 +33,7 @@ rule word_rankings:
     output:
         "clean/word_rankings.csv"
     shell:
-        "Rscript code/04_processing_data_for_analysis.R"
+        "Rscript code/04_abstract_analysis.R"
 
 rule generate_wordcloud:
     "Generate a wordlcoud of the top 50 most used words across abstracts"
