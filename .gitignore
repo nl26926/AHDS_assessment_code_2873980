@@ -1,4 +1,5 @@
 /raw/
 /clean/
-/results
-
+/results/
+/slurm_logs/
+config.yml
