@@ -1,12 +1,12 @@
-## read in data
+## Read in data
 dta <- read_tsv('~/AHDS_assessment_code_2873980/clean/pubmed_articles.tsv')
 
-## check if theres any missingness across abstracts
+## Check if theres any missingness across abstracts
 length(dta$Abstract)
 sum(complete.cases(dta$Abstract))
 ## they match therefore the  data is complete
 
-#get tokens and remvoe stop words and irrelevant words including filler words and words in mrsa
+# Get tokens and remove stop words and irrelevant words including filler words and words in mrsa
 tokens <-dta %>% 
   unnest_tokens(word, Abstract) %>% #tokenize reviews
   anti_join(stop_words) %>% #

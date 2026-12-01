@@ -7,13 +7,14 @@ conda activate env_2873980
 # Define query
 QUERY='("Methicillin-Resistant Staphylococcus aureus"[MeSH Terms] OR MRSA[Title/Abstract] OR "methicillin resistant Staphylococcus aureus"[Title/Abstract] OR "meticillin resistant Staphylococcus aureus"[Title/Abstract]) AND ("2000"[Date - Publication] : "2025"[Date - Publication])'
 
+## Make directory to store articles in
+mkdir raw/articles
 
 # Search Pubmed using ESearch
 curl -G "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi" \
   --data-urlencode "db=pubmed" \
   --data-urlencode "term=$QUERY" \
   --data-urlencode "retmax=10000" \
-  --data-urlencode "usehistory=y" \
   --data-urlencode "retmode=xml" \
   -o raw/search_results.xml
 
@@ -24,8 +25,6 @@ do
   # Remove any unwanted whitespace
   PMID=$(echo "$PMID" | tr -d '[:space:]')
 
-  # Skip empty values
-  [ -z "$PMID" ] && continue
 
   echo "Downloading article: $PMID"
 
@@ -36,6 +35,6 @@ do
     --data-urlencode "retmode=xml" \
     -o "raw/articles/${PMID}.xml"
 
-  sleep 0.4
+  sleep 0.2
 
 done
