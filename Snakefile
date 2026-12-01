@@ -1,18 +1,18 @@
-configfile: "config.yml"
+configfile: "config.yaml"
 
 rule all:
     "The default rule"
     input: 
         "clean/pubmed_articles.tsv",
         "clean/word_rankings.csv",
-        "results/most_common_words_abstracts.pdf",
+        "results/wordcloud_most_common_abstract_terms.pdf",
         "results/word_frequency_barchart.pdf"
 
 rule pubmed_downloading:
     "Extracting and downloading MRSA articles from Pubmed"
     output:
-        search_results="raw/search_results.xml",
-        all_pmids="raw/pmids.txt",
+        "raw/search_results.xml",
+        "raw/pmids.txt",
         directory("raw/articles")
     shell:   
         "bash code/02_downloading_xml_files.sh"
@@ -36,11 +36,11 @@ rule word_rankings:
         "Rscript code/04_abstract_analysis.R"
 
 rule generate_wordcloud:
-    "Generate a wordlcoud of the top 50 most used words across abstracts"
+    "Generate a wordcloud of the top 50 most used words across abstracts"
      input:
         "clean/word_rankings.csv"
     output:
-        "clean/wordcloud_most_common_abstract_terms.pdf"
+        "results/wordcloud_most_common_abstract_terms.pdf"
     shell:
         "Rscript code/05_generate_wordcloud.R"
 
@@ -49,6 +49,6 @@ rule generate_barchart:
      input:
         "clean/word_rankings.csv"
     output:
-        "clean/word_frequency_barchart.pdf"
+        "results/word_frequency_barchart.pdf"
     shell:
         "Rscript code/06_plot_word_frequencies_barchart.R"
