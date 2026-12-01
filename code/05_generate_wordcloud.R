@@ -12,7 +12,7 @@ ranked_data <- read_csv('~/AHDS_assessment_code_2873980/clean/word_rankings.csv'
 pal <- brewer.pal(8,"Dark2")
 
 # Save as pdf in results folder 
-pdf("~/AHDS_assessment_code_2873980/results/most_common_words_abstracts.pdf", 
+pdf("~/AHDS_assessment_code_2873980/results/wordcloud_most_common_abstract_terms.pdf", 
        width = 8,
        height = 8)
 
