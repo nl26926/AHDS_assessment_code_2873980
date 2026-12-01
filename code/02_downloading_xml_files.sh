@@ -1,5 +1,6 @@
 # Shebang line
 #!/bin/bash
+cd ~/AHDS_assessment_code_2873980
 
 # Activate conda environment
 conda activate env_2873980
