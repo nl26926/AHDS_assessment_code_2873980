@@ -16,5 +16,7 @@ conda install r-tidytext=0.4.1
 
 ## commit the conda environment to git repository
 git add "env_2873980.yml"
+cd code
+git add "01_creating_conda_environment.sh"
 git commit -m "Created conda environment"
 git push -u origin main
