@@ -1,5 +1,8 @@
 /raw/
 /clean/
 /results/
-/slurm_logs/
 config.yml
+.snakemake/
+slurm-*.out
+profiles/
+submission_coversheet.docx

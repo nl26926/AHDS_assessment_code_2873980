@@ -15,4 +15,8 @@ across all 9984 articles, and a bar chart displaying how frequent the top 5 most
 
 For successful use of this this pipeline, download/move this folder into the home directory of your bluepebble.
 
+<<<<<<< HEAD
 Check you also have conda installed in your bluepebble home directory.
+=======
+Pipeline ran (with successful test = true setting) using snakemake --profile profiles/bluepebble
+>>>>>>> 2cc3749 (Final updat pre submission with successful test implementation)
