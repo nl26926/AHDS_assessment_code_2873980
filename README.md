@@ -15,3 +15,4 @@ across all 9984 articles, and a bar chart displaying how frequent the top 5 most
 
 For successful use of this this pipeline, download/move this folder into the home directory of your bluepebble.
 
+Check you also have conda installed in your bluepebble home directory.
